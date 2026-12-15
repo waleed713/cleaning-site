@@ -1,11 +1,542 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+const services = [
+  { title: "Residential Cleaning", tag: "HOMES", desc: "Thoughtful, detailed cleaning for apartments and family homes, keeping every room fresh, comfortable and cared for.", icon: "fa-house", image: "photo-1581578731548-c64695cc6952" },
+  { title: "Commercial Cleaning", tag: "WORKPLACES", desc: "A consistently clean, welcoming environment for offices, studios, shops and other commercial spaces.", icon: "fa-building", image: "photo-1497366754035-f200968a6e72" },
+  { title: "Deep Cleaning", tag: "EXTRA DETAIL", desc: "A more thorough clean for built-up dust, overlooked corners and the details that make a real difference.", icon: "fa-sparkles", image: "photo-1527515637462-cff94eecc1ac" },
+  { title: "End of Lease Cleaning", tag: "MOVING OUT", desc: "Careful, room-by-room cleaning to help leave your rental property looking its best for the final inspection.", icon: "fa-key", image: "photo-1600607687939-ce8b1f4c5c7b" },
+  { title: "Carpet & Upholstery", tag: "SOFT SURFACES", desc: "Refresh carpets, rugs and upholstered furniture with focused care for the surfaces you use every day.", icon: "fa-couch", image: "photo-1600210492486-724fe5c67fb0" },
+  { title: "Window Cleaning", tag: "CLEAR FINISH", desc: "Bring more light into your space with careful cleaning of interior and accessible exterior glass.", icon: "fa-window-maximize", image: "photo-1493663284031-b7e3aefcae8e" },
+  { title: "Oven & Kitchen Cleaning", tag: "KITCHEN CARE", desc: "Give hardworking kitchen spaces extra attention, including ovens, cooktops, splashbacks and surfaces.", icon: "fa-fire-burner", image: "photo-1556911220-bff31c812dba" },
+  { title: "Airbnb Cleaning", tag: "SHORT-STAY", desc: "Reliable turnover cleaning to help prepare your short-stay property for its next guests.", icon: "fa-bed", image: "photo-1611892440504-42a792e24d32" },
+  { title: "After Builders Cleaning", tag: "POST-RENOVATION", desc: "Post-construction cleaning to help clear renovation dust and leave the space ready to enjoy.", icon: "fa-hammer", image: "photo-1600607687920-4e2a09cf159d" },
+  { title: "Spring Cleaning", tag: "SEASONAL RESET", desc: "A complete seasonal refresh for the areas that need a little more time, attention and care.", icon: "fa-leaf", image: "photo-1584622650111-993a426fbf0a" },
+  { title: "Move-In / Move-Out", tag: "FRESH START", desc: "A clean beginning or a tidy finish when moving between homes, apartments or properties.", icon: "fa-truck-moving", image: "photo-1600566753086-00f18fb6b3ea" },
+  { title: "Housekeeping", tag: "ONGOING CARE", desc: "Regular home upkeep to help keep everyday spaces organised, clean and comfortable.", icon: "fa-broom", image: "photo-1583847268964-b28dc8f51f92" }
+];
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const faqs = [
+  { q: "What areas of Sydney do you service?", a: "We service selected areas across Sydney. Get in touch with your suburb and we can confirm availability." },
+  { q: "Can I book a one-off clean?", a: "Yes. You can enquire about a one-off service, a detailed deep clean or a regular cleaning schedule." },
+  { q: "Do you provide end of lease cleaning?", a: "Yes. Our end of lease service is designed around a detailed property clean before your final inspection. Let us know the property size and any specific requirements." },
+  { q: "Can I request a customised cleaning service?", a: "Absolutely. Tell us about your property, priorities and preferred timing so we can discuss a suitable cleaning plan." },
+  { q: "Do you clean offices and commercial spaces?", a: "Yes. We offer commercial cleaning enquiries for offices and other workplaces. Contact us with the type and size of your premises." },
+  { q: "How do I get a quote?", a: "Send us your suburb, property type, service required and preferred date. We will get back to you to discuss the details." }
+];
+
+const gallery = [
+  { image: "photo-1600607687939-ce8b1f4c5c7b", alt: "Bright, carefully maintained modern living room" },
+  { image: "photo-1556911220-bff31c812dba", alt: "Clean contemporary kitchen interior" },
+  { image: "photo-1600210492486-724fe5c67fb0", alt: "Fresh and welcoming living space" },
+  { image: "photo-1584622650111-993a426fbf0a", alt: "Fresh bathroom interior" }
+];
+const photo = (id, width = 900) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=85`;
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Gentle Cleaning Service provides residential, commercial, deep, end of lease and other professional cleaning services across Sydney. Request a quote today." />
+  <meta name="theme-color" content="#17251f" />
+  <title>Gentle Cleaning Service | Professional Cleaning Across Sydney</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://images.unsplash.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+</head>
+<body>
+  <div class="announcement">
+    <span>GENTLE CLEANING SERVICE</span>
+    <span class="announcement-right">A FRESHER SPACE. A CALMER DAY.</span>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Gentle Cleaning Service home">
+      <span class="brand-symbol" aria-hidden="true"><svg viewBox="0 0 52 52" role="img" aria-label="Gentle Cleaning emblem"><circle class="logo-ring" cx="26" cy="26" r="23"/><path d="M34.8 13.8c-12.9 1-20.1 7.1-20.1 16.3 0 5.6 3.8 9.3 9.1 9.3 9.6 0 14.6-10.8 11-25.6Z"/><path d="M15.1 39.4c4.2-8.1 10.1-14.2 18.7-19.7"/><path d="M13.4 16.1c3.3 1 5.9 3 7.8 5.8"/></svg></span>
+      <span class="brand-name">gentle<span>cleaning</span><small>SYDNEY · CLEANING SERVICES</small></span>
+    </a>
+    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#process">Our approach</a>
+      <a href="#faqs">FAQs</a>
+    </nav>
+    <a class="header-cta" href="#contact">Get a free quote <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+  </header>
+
+  <main>
+    <section class="hero hero-refresh" id="home">
+      <img class="hero-image" src={photo("photo-1600210492486-724fe5c67fb0", 2200)} alt="Sunlit, beautifully styled contemporary home interior" fetchpriority="high" />
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <div class="hero-kicker"><span class="hero-kicker-line"></span> PROFESSIONAL CLEANING · SYDNEY</div>
+        <h1>Come home<br />to <span>cleaner living.</span></h1>
+        <p>More time for what matters. We make it easier to care for the spaces you live and work in, with cleaning tailored to your property and routine.</p>
+        <div class="hero-actions">
+          <a class="button button-light" href="#contact">Request a free quote <i class="fa-solid fa-arrow-right"></i></a>
+          <a class="hero-link" href="#services">Explore our services <i class="fa-solid fa-arrow-down"></i></a>
+        </div>
+        <div class="hero-proof"><span><i class="fa-solid fa-check"></i> Homes & workplaces</span><span><i class="fa-solid fa-check"></i> Flexible cleaning needs</span></div>
+      </div>
+      <div class="hero-side-card"><span class="hero-card-icon"><i class="fa-solid fa-sparkles"></i></span><span class="hero-card-label">A FRESHER SPACE STARTS HERE</span><strong>Cleaning that fits<br />your everyday.</strong><a href="#contact">Let's talk <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
+      <div class="hero-bottomline"><span>RESIDENTIAL</span><i></i><span>COMMERCIAL</span><i></i><span>SPECIALIST CLEANING</span><span class="hero-location">SYDNEY, AUSTRALIA</span></div>
+    </section>
+
+    <section class="intro-band">
+      <div class="intro-kicker">A LITTLE MORE CARE<br />IN EVERY CORNER.</div>
+      <p>From everyday home cleaning to detailed end of lease services, Gentle Cleaning Service helps make your space feel fresh, comfortable and ready for what comes next.</p>
+      <a href="#about" aria-label="Discover Gentle Cleaning Service"><i class="fa-solid fa-arrow-down-long"></i></a>
+    </section>
+
+    <section class="services-section section-pad" id="services">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow dark-eyebrow"><span></span> WHAT WE DO</div>
+          <h2>Care for every<br /><em>kind of space.</em></h2>
+        </div>
+        <p class="section-lead">The right clean for your space, schedule and priorities. Explore our services and tell us what you need.</p>
+      </div>
+
+      <div class="services-list">
+        {services.map((service, i) => (
+          <article class="service-row">
+            <div class="service-photo-wrap">
+              <img
+                src={photo(service.image, 700)}
+                alt={`${service.title} cleaning service`}
+                loading="lazy"
+                decoding="async"
+                width="700"
+                height="520"
+              />
+              <span class="service-photo-number">{String(i + 1).padStart(2, "0")}</span>
+            </div>
+            <div class="service-copy">
+              <div class="service-meta"><span>{service.tag}</span><i class={`fa-solid ${service.icon}`}></i></div>
+              <h3>{service.title}</h3>
+              <p>{service.desc}</p>
+              <a href="#contact">Enquire about this service <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div class="services-bottom">
+        <span>NOT SURE WHICH SERVICE YOU NEED?</span>
+        <a href="#contact">Tell us about your space <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+      </div>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="about-image">
+        <img src={photo("photo-1600607687939-ce8b1f4c5c7b", 1300)} alt="Bright, clean and welcoming home interior" loading="lazy" />
+        <div class="image-caption"><span>THE GENTLE DIFFERENCE</span><i class="fa-solid fa-leaf"></i></div>
+      </div>
+      <div class="about-copy">
+        <div class="eyebrow light-eyebrow"><span></span> A THOUGHTFUL APPROACH</div>
+        <h2>It's more than<br /><em>looking clean.</em></h2>
+        <p class="about-lead">It's about how your space feels when everything is in its place.</p>
+        <p>We believe a good cleaning service should make life feel a little easier. That's why we focus on the details, listen to what matters to you and tailor the clean to your space.</p>
+        <div class="about-values">
+          <div><i class="fa-solid fa-check"></i><span>Careful attention to detail</span></div>
+          <div><i class="fa-solid fa-check"></i><span>Services shaped around your needs</span></div>
+          <div><i class="fa-solid fa-check"></i><span>Clear communication from enquiry to booking</span></div>
+        </div>
+        <a class="button button-outline" href="#contact">Talk to our team <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+      </div>
+    </section>
+
+    <section class="gallery-section section-pad">
+      <div class="gallery-heading">
+        <div>
+          <div class="eyebrow dark-eyebrow"><span></span> THE FEELING OF FRESH</div>
+          <h2>Room to breathe.<br /><em>Space to enjoy.</em></h2>
+        </div>
+        <p>Thoughtful care for the everyday spaces that make a house feel like home.</p>
+      </div>
+      <div class="gallery-grid">
+        {gallery.map((item, i) => (
+          <figure class={`gallery-item gallery-${i + 1}`}>
+            <img src={photo(item.image, 1000)} alt={item.alt} loading="lazy" decoding="async" width="1000" height="700" />
+          </figure>
+        ))}
+      </div>
+    </section>
+
+    <section class="process-section section-pad" id="process">
+      <div class="process-heading">
+        <div class="eyebrow light-eyebrow"><span></span> SIMPLE FROM THE START</div>
+        <h2>Getting started<br /><em>is easy.</em></h2>
+        <p>A straightforward way to arrange the cleaning your space needs.</p>
+      </div>
+      <div class="process-steps">
+        <article><span>01</span><i class="fa-regular fa-message"></i><h3>Tell us what you need</h3><p>Share your property type, suburb and the service you're looking for.</p></article>
+        <article><span>02</span><i class="fa-regular fa-clipboard"></i><h3>Discuss the details</h3><p>We'll talk through your requirements, timing and any priorities.</p></article>
+        <article><span>03</span><i class="fa-solid fa-house-chimney"></i><h3>Enjoy a fresher space</h3><p>Arrange your service and look forward to a space that feels refreshed.</p></article>
+      </div>
+    </section>
+
+    <section class="faq-section section-pad" id="faqs">
+      <div class="faq-intro">
+        <div class="eyebrow dark-eyebrow"><span></span> GOOD TO KNOW</div>
+        <h2>A few things<br /><em>you may wonder.</em></h2>
+        <p>Have another question? Send us an enquiry and we'll be happy to help.</p>
+        <a href="#contact" class="text-link">Ask us directly <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+      </div>
+      <div class="faq-list">
+        {faqs.map((faq, i) => (
+          <details class="faq-item" open={i === 0}>
+            <summary><span>{faq.q}</span><i class="fa-solid fa-plus"></i></summary>
+            <p>{faq.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="contact-backdrop"></div>
+      <div class="contact-inner">
+        <div class="eyebrow light-eyebrow"><span></span> LET'S MAKE SPACE FOR FRESH</div>
+        <h2>Ready for a<br /><em>gentler kind of clean?</em></h2>
+        <p>Tell us a little about your space and the cleaning you need. We'll be in touch to discuss the next step.</p>
+        <a class="button button-light" href="#services">Explore our services <i class="fa-solid fa-arrow-right"></i></a>
+        <div class="contact-foot"><span>GENTLE CLEANING SERVICE</span><span>SYDNEY, AUSTRALIA</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer footer-refresh">
+    <div class="footer-main">
+      <div class="footer-brand-block">
+        <a class="brand footer-brand" href="#home" aria-label="Gentle Cleaning Service home">
+          <span class="brand-symbol" aria-hidden="true"><svg viewBox="0 0 52 52" role="img" aria-label="Gentle Cleaning emblem"><circle class="logo-ring" cx="26" cy="26" r="23"/><path d="M34.8 13.8c-12.9 1-20.1 7.1-20.1 16.3 0 5.6 3.8 9.3 9.1 9.3 9.6 0 14.6-10.8 11-25.6Z"/><path d="M15.1 39.4c4.2-8.1 10.1-14.2 18.7-19.7"/><path d="M13.4 16.1c3.3 1 5.9 3 7.8 5.8"/></svg></span>
+          <span class="brand-name">gentle<span>cleaning</span><small>SYDNEY · CLEANING SERVICES</small></span>
+        </a>
+        <p>Thoughtful cleaning for the spaces that make up your day. A little more care, in every corner.</p>
+        <a class="footer-quote-link" href="#contact">Arrange your cleaning quote <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+      </div>
+      <div class="footer-columns">
+        <div><span class="footer-label">DISCOVER</span><a href="#home">Home</a><a href="#about">About us</a><a href="#process">How it works</a><a href="#faqs">FAQs</a></div>
+        <div><span class="footer-label">CLEANING SERVICES</span><a href="#services">Residential cleaning</a><a href="#services">Commercial cleaning</a><a href="#services">Deep cleaning</a><a href="#services">End of lease cleaning</a></div>
+        <div><span class="footer-label">GET IN TOUCH</span><a href="#contact">Request a quote</a><a href="#contact">Ask a question</a><span class="footer-location"><i class="fa-solid fa-location-dot"></i> Sydney, Australia</span></div>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© {new Date().getFullYear()} Gentle Cleaning Service. All rights reserved.</span><span class="footer-bottom-note">MADE FOR FRESHER SPACES</span><a href="#home">Back to top <i class="fa-solid fa-arrow-up"></i></a></div>
+  </footer>
+
+  <script>
+    const menuButton = document.querySelector(".menu-toggle");
+    const navigation = document.querySelector(".main-nav");
+    menuButton?.addEventListener("click", () => {
+      const isOpen = navigation?.classList.toggle("is-open") ?? false;
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.innerHTML = isOpen ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+    });
+    // Some third-party photo URLs can occasionally fail or be blocked on mobile networks.
+    const imageFallback = "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=80";
+    document.querySelectorAll("img").forEach((img) => {
+      img.addEventListener("error", () => {
+        if (img.dataset.fallbackApplied) return;
+        img.dataset.fallbackApplied = "true";
+        img.src = imageFallback;
+      });
+    });
+    navigation?.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navigation.classList.remove("is-open");
+        menuButton?.setAttribute("aria-expanded", "false");
+        if (menuButton) menuButton.innerHTML = '<i class="fa-solid fa-bars"></i>';
+      });
+    });
+  </script>
+</body>
+</html>
+
+<style>
+:root{--forest:#192b24;--forest-deep:#122019;--sage:#a9b6a4;--sage-pale:#e9eee6;--cream:#f7f6f1;--paper:#fffefa;--ink:#202a24;--muted:#747d75;--line:#dfe4dc;--gold:#c5a879;--serif:Georgia,"Times New Roman",serif;--sans:"DM Sans",sans-serif;--display:"Manrope",sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit}
+.announcement{height:34px;padding:0 6.5%;display:flex;align-items:center;justify-content:space-between;background:var(--forest-deep);color:#dce4d9;font-size:9px;letter-spacing:1.6px;font-weight:600}
+.announcement-right{color:#aebcae}
+.site-header{height:86px;padding:0 6.5%;display:flex;align-items:center;justify-content:space-between;background:var(--paper);position:sticky;top:0;z-index:20;border-bottom:1px solid #e8e9e2}
+.brand{display:flex;align-items:center;gap:11px;min-width:220px}
+.brand-symbol{width:42px;height:42px;border:1px solid #a6b49f;border-radius:50%;display:grid;place-items:center;color:var(--forest);flex:0 0 auto}.brand-symbol svg{width:29px;height:29px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.brand-name{font:800 17px var(--display);letter-spacing:-.8px;color:var(--forest);line-height:1}
+.brand-name>span{font-weight:500}
+.brand-name small{display:block;font:600 8px var(--sans);letter-spacing:1.8px;color:#89958a;margin-top:6px}
+.main-nav{display:flex;align-items:center;gap:34px}
+.main-nav a{font-size:12px;color:#58635b;transition:color .2s}
+.main-nav a:hover{color:#9b8058}
+.header-cta{display:flex;align-items:center;gap:15px;background:var(--forest);color:white;padding:15px 19px;font-size:11px;font-weight:600;letter-spacing:.2px;transition:background .25s}
+.header-cta:hover,.button:hover{background:#31483a}
+.header-cta i,.button i{font-size:10px}
+.menu-toggle{display:none;background:none;border:0;color:var(--forest);font-size:21px}
+.hero{min-height:690px;height:min(760px,calc(100svh - 120px));position:relative;display:flex;align-items:center;overflow:hidden;background:#24342c;color:white}
+.hero-image,.hero-shade{position:absolute;inset:0;width:100%;height:100%}
+.hero-image{object-fit:cover;object-position:center 55%;background:#26392f}
+.hero-shade{background:linear-gradient(90deg,rgba(15,28,21,.88) 0%,rgba(15,28,21,.68) 43%,rgba(15,28,21,.1) 100%),linear-gradient(0deg,rgba(15,28,21,.35),transparent 45%)}
+.hero-content{position:relative;z-index:1;width:min(690px,78%);margin-left:11%;padding:80px 0 95px}
+.eyebrow{display:flex;align-items:center;gap:11px;font-size:9px;font-weight:700;letter-spacing:2.2px}
+.eyebrow>span{width:25px;height:1px;background:var(--gold)}
+.light-eyebrow{color:#d6e0d4}
+.hero h1,.about-copy h2,.gallery-heading h2,.process-heading h2,.faq-intro h2,.contact-inner h2{font:600 clamp(48px,6.4vw,86px)/1.04 var(--display);letter-spacing:-4px;margin:27px 0 22px}
+.hero h1 em,.about-copy h2 em,.gallery-heading h2 em,.process-heading h2 em,.faq-intro h2 em,.contact-inner h2 em{font-family:var(--display);font-style:normal;font-weight:600;color:#e0e8dc;letter-spacing:inherit}
+.hero-content>p{max-width:490px;color:#d3dbd2;font-size:15px;line-height:1.9;margin:0}
+.hero-actions{display:flex;align-items:center;gap:30px;margin-top:34px;flex-wrap:wrap}
+.button{display:inline-flex;align-items:center;gap:24px;padding:17px 21px;background:var(--forest);color:white;font-size:11px;font-weight:600;transition:background .25s}
+.button-light{background:#f5f5ed;color:var(--forest)}
+.button-light:hover{background:#dfe8dc}
+.hero-link{font-size:11px;color:#eef1eb;border-bottom:1px solid #aab7a5;padding:0 0 8px;display:flex;gap:13px;align-items:center}
+.hero-link i{font-size:10px}
+.hero-assurance{display:flex;flex-wrap:wrap;gap:11px 20px;margin-top:30px;color:#e0e8dc;font-size:10px}.hero-assurance span{display:flex;align-items:center;gap:8px}.hero-assurance i{color:#c4d2be;font-size:9px}.hero-note{position:absolute;bottom:37px;left:6.5%;display:flex;align-items:center;gap:13px;color:#e0e5dc;font-size:8px;letter-spacing:1.7px}
+.note-line{width:37px;height:1px;background:var(--gold)}
+.hero-index{position:absolute;right:6.5%;bottom:37px;color:#e0e5dc;font-size:8px;letter-spacing:2px}
+.intro-band{padding:45px 11%;background:#e9eee6;display:grid;grid-template-columns:1fr 2.2fr 50px;gap:40px;align-items:center}
+.intro-kicker{font-size:10px;line-height:1.8;letter-spacing:1.7px;font-weight:700;color:#627263}
+.intro-band p{font:400 clamp(17px,2vw,22px)/1.65 var(--serif);color:#455448;margin:0;max-width:780px}
+.intro-band>a{width:43px;height:43px;border:1px solid #aab8a6;border-radius:50%;display:grid;place-items:center;color:#50634f}
+.section-pad{padding:115px 9%}
+.services-section{background:var(--cream)}
+.section-heading,.gallery-heading{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:52px}
+.dark-eyebrow{color:#7a8978}
+.dark-eyebrow>span{background:#a58c65}
+.section-heading h2,.gallery-heading h2{font:600 clamp(40px,5vw,64px)/1.08 var(--display);letter-spacing:-3px;color:var(--forest);margin:22px 0 0}
+.section-heading h2 em,.gallery-heading h2 em,.faq-intro h2 em{font-family:var(--display);font-style:normal;font-weight:600;color:#71836f;letter-spacing:inherit}
+.section-lead,.gallery-heading>p{max-width:340px;font-size:13px;line-height:1.9;color:var(--muted);margin:0 0 5px}
+.services-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.service-row{display:grid;grid-template-columns:43% 1fr;min-height:205px;background:var(--paper);border:1px solid #e9e9e1;transition:transform .3s,box-shadow .3s;overflow:hidden}
+.service-row:hover{transform:translateY(-4px);box-shadow:0 18px 40px #1b30200d}
+.service-photo-wrap{position:relative;min-height:205px;overflow:hidden;background:#dce3d9;isolation:isolate}
+.service-photo-wrap img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:center;transition:transform .6s}
+.service-row:hover .service-photo-wrap img{transform:scale(1.045)}
+.service-photo-number{position:absolute;left:13px;top:13px;background:#f7f6f0ed;color:var(--forest);font-size:9px;letter-spacing:1px;padding:7px 9px}
+.service-copy{padding:21px 20px 18px;display:flex;flex-direction:column;align-items:flex-start}
+.service-meta{width:100%;display:flex;align-items:center;justify-content:space-between;color:#879484}
+.service-meta span{font-size:8px;letter-spacing:1.6px;font-weight:700}
+.service-meta i{font-size:15px;color:#9ba993}
+.service-copy h3{font:700 17px var(--display);letter-spacing:-.5px;color:var(--forest);margin:15px 0 8px}
+.service-copy p{font-size:10.5px;line-height:1.7;color:#788078;margin:0 0 15px}
+.service-copy>a{margin-top:auto;padding-top:12px;border-top:1px solid #e9eae3;width:100%;display:flex;align-items:center;justify-content:space-between;color:#7b8b77;font-size:9px;font-weight:700}
+.service-copy>a i{font-size:10px;transition:transform .2s}
+.service-copy>a:hover i{transform:translateX(4px)}
+.services-bottom{margin-top:38px;padding-top:23px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;align-items:center}
+.services-bottom span{font-size:9px;letter-spacing:1.5px;color:#879184;font-weight:700}
+.services-bottom a,.text-link{font-size:11px;font-weight:700;color:var(--forest);display:flex;gap:13px;align-items:center}
+.about-section{display:grid;grid-template-columns:1.05fr .95fr;background:var(--forest);color:white;min-height:650px}
+.about-image{position:relative;min-height:650px}
+.about-image>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.image-caption{position:absolute;bottom:28px;left:28px;right:28px;padding:16px 19px;background:#17251fdb;display:flex;justify-content:space-between;align-items:center;color:#e7ede3;font-size:9px;letter-spacing:1.8px}
+.image-caption i{color:#c3d0bd;font-size:16px}
+.about-copy{padding:90px clamp(45px,8vw,120px);align-self:center}
+.about-copy h2{font-size:clamp(42px,4.7vw,65px);margin:24px 0}
+.about-copy h2 em{color:#b9c8b4}
+.about-lead{font:400 20px/1.5 var(--serif);color:#d9e1d6;margin:0 0 15px!important}
+.about-copy>p:not(.about-lead){font-size:12px;line-height:1.9;color:#b5c0b5;max-width:470px}
+.about-values{display:grid;gap:15px;margin:28px 0 34px}
+.about-values div{display:flex;align-items:center;gap:12px;font-size:11px;color:#dbe3d8}
+.about-values i{width:19px;height:19px;border:1px solid #8b9d88;border-radius:50%;display:grid;place-items:center;font-size:8px;color:#c4d2be}
+.button-outline{border:1px solid #849582;background:transparent}
+.button-outline:hover{background:#31483a}
+.gallery-section{background:var(--paper)}
+.gallery-heading{margin-bottom:43px}
+.gallery-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;grid-template-rows:220px 220px;gap:13px}
+.gallery-item{margin:0;overflow:hidden;background:#e1e7df}
+.gallery-item img{width:100%;height:100%;object-fit:cover;object-position:center;background:#dce3d9;transition:transform .7s}
+.gallery-item:hover img{transform:scale(1.04)}
+.gallery-1{grid-row:span 2}
+.gallery-4{grid-column:span 2}
+.process-section{background:var(--forest-deep);color:white;display:grid;grid-template-columns:.9fr 1.5fr;gap:9%;align-items:center}
+.process-heading h2{font-size:clamp(42px,4.5vw,62px);margin:24px 0}
+.process-heading h2 em{color:#b8c7b3}
+.process-heading>p{font-size:12px;line-height:1.9;color:#aeb9ad;max-width:300px}
+.process-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.process-steps article{position:relative;border-top:1px solid #647466;padding-top:24px}
+.process-steps article>span{position:absolute;right:0;top:24px;color:#829180;font-size:9px;letter-spacing:1px}
+.process-steps article>i{font-size:21px;color:#c1cfbb;margin:5px 0 28px}
+.process-steps h3{font:600 15px var(--display);color:#f0f2ec;margin:0 0 11px}
+.process-steps p{font-size:10px;line-height:1.8;color:#aab6a9;margin:0}
+.faq-section{display:grid;grid-template-columns:.8fr 1.2fr;gap:10%;background:var(--cream)}
+.faq-intro h2{font-size:clamp(40px,4.5vw,60px);color:var(--forest);margin:23px 0}
+.faq-intro>p{font-size:12px;line-height:1.8;color:var(--muted);max-width:290px;margin:0 0 24px}
+.faq-list{border-top:1px solid var(--line)}
+.faq-item{border-bottom:1px solid var(--line);padding:0}
+.faq-item summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:23px 0;font:600 14px var(--display);color:var(--forest)}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary i{font-size:11px;color:#81917f;transition:transform .2s}
+.faq-item[open] summary i{transform:rotate(45deg)}
+.faq-item>p{font-size:11px;line-height:1.9;color:#737d74;max-width:570px;margin:-4px 35px 22px 0}
+.contact-section{position:relative;overflow:hidden;background:var(--forest);color:white;text-align:center;padding:110px 8% 35px}
+.contact-backdrop{position:absolute;inset:0;background:linear-gradient(#14231de8,#14231de8),url("https://images.unsplash.com/photo-1600607687939-ce8b1f4c5c7b?auto=format&fit=crop&w=1800&q=80") center/cover}
+.contact-inner{position:relative;max-width:750px;margin:auto}
+.contact-inner .eyebrow{justify-content:center}
+.contact-inner h2{font-size:clamp(43px,5.5vw,72px);margin:25px 0}
+.contact-inner h2 em{color:#c2d0bd}
+.contact-inner>p{max-width:470px;margin:0 auto 30px;color:#c1ccc0;font-size:12px;line-height:1.9}
+.contact-foot{margin-top:100px;padding-top:22px;border-top:1px solid #ffffff35;display:flex;justify-content:space-between;color:#c2cdc0;font-size:8px;letter-spacing:1.7px}
+.footer{background:#101c16;color:#e5ebe2;padding:48px 9% 20px;display:grid;grid-template-columns:1fr 1fr;gap:25px 40px}
+.footer-brand{min-width:0}
+.footer .brand-symbol{border-color:#657663;color:#c3d0bd}
+.footer .brand-name{color:#f0f2ec}
+.footer .brand-name small{color:#9eaa9d}
+.footer>p{justify-self:end;align-self:center;max-width:310px;font:500 13px/1.8 var(--display);color:#aeb9ac}
+.footer-columns{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:35px;padding:28px 0;border-top:1px solid #ffffff22;border-bottom:1px solid #ffffff22}.footer-columns>div{display:flex;flex-direction:column;align-items:flex-start;gap:13px}.footer-label{font-size:8px;letter-spacing:1.7px;color:#c5d0c2;font-weight:700;margin-bottom:5px}.footer-columns a,.footer-location{font-size:10px;color:#aeb9ac}.footer-columns a:hover{color:white}
+.footer-bottom{font-size:10px;color:#aeb9ac}
+.footer-bottom a:hover{color:white}
+.footer-bottom{grid-column:1/-1;display:flex;justify-content:space-between;gap:20px;padding-top:3px}
+@media(max-width:1100px){
+ .main-nav{gap:20px}.brand{min-width:190px}.header-cta{padding:14px}
+ .section-pad{padding:90px 6%}.services-list{gap:13px}.service-row{grid-template-columns:40% 1fr}
+ .service-copy{padding:17px 15px}.service-copy h3{font-size:15px}
+ .about-copy{padding:65px 7%}
+}
+@media(max-width:800px){
+ .announcement{padding:0 5%;font-size:8px}.site-header{height:74px;padding:0 5%}
+ .menu-toggle{display:block;margin-left:auto;margin-right:17px;cursor:pointer}
+ .main-nav{display:none;position:absolute;top:74px;left:0;right:0;background:var(--paper);padding:18px 6% 25px;box-shadow:0 15px 25px #17251f12;flex-direction:column;align-items:flex-start;gap:0}
+ .main-nav.is-open{display:flex}.main-nav a{width:100%;padding:13px 0;border-bottom:1px solid #edf0e9}
+ .header-cta{font-size:10px;padding:13px}
+ .hero{height:680px;min-height:600px}.hero-content{margin-left:7%;width:82%}
+ .intro-band{padding:38px 7%;grid-template-columns:1fr 2fr;gap:20px}.intro-band>a{display:none}
+ .section-pad{padding:80px 6%}.services-list{grid-template-columns:1fr}
+ .service-row{grid-template-columns:36% 1fr;min-height:190px}.service-photo-wrap{min-height:190px}
+ .about-section{grid-template-columns:1fr}.about-image{min-height:440px}.about-copy{padding:70px 8%}
+ .gallery-grid{grid-template-rows:180px 180px}.process-section{grid-template-columns:1fr;gap:45px}
+ .faq-section{grid-template-columns:1fr;gap:45px}.faq-intro>p{max-width:450px}
+}
+@media(max-width:520px){
+ .announcement{height:30px;font-size:7px;letter-spacing:1px}.announcement-right{display:none}
+ .site-header{height:68px}.brand{gap:8px;min-width:0}.brand-symbol{width:34px;height:34px;font-size:14px}
+ .brand-symbol{width:36px;height:36px}.brand-symbol svg{width:25px;height:25px}
+ .brand-name{font-size:15px}.brand-name small{font-size:7px;letter-spacing:1.2px}
+ .main-nav{top:68px}.menu-toggle{margin-right:10px;font-size:19px}.header-cta{padding:11px 10px;font-size:9px;gap:7px}
+ .hero{height:650px;min-height:590px}.hero-image{object-position:62% center}
+ .hero-shade{background:linear-gradient(90deg,rgba(15,28,21,.86),rgba(15,28,21,.43)),linear-gradient(0deg,rgba(15,28,21,.4),transparent)}
+ .hero-content{width:88%;margin-left:6%;padding:50px 0 90px}
+ .hero h1{font-size:clamp(43px,12vw,61px);letter-spacing:-2.8px;margin:23px 0 18px}
+ .hero h1 em{letter-spacing:-2px}.hero-content>p{font-size:13px;max-width:340px}
+ .hero-actions{gap:20px;margin-top:27px}.hero-assurance{gap:9px 14px;margin-top:23px;font-size:9px}.button{padding:15px 16px;font-size:10px;gap:15px}
+ .hero-note{left:6%;bottom:24px;font-size:7px;letter-spacing:1px}.hero-index{display:none}
+ .intro-band{padding:34px 7%;grid-template-columns:1fr;gap:12px}.intro-kicker br{display:none}.intro-band p{font-size:18px}
+ .section-pad{padding:68px 5%}.section-heading,.gallery-heading{display:block;margin-bottom:33px}
+ .section-heading h2,.gallery-heading h2{font-size:43px;letter-spacing:-2px}
+ .section-lead,.gallery-heading>p{margin-top:18px;font-size:12px}
+ .service-row{grid-template-columns:36% 1fr;min-height:190px}
+ .service-photo-wrap{min-height:190px}
+ .service-copy{padding:15px 12px 13px}.service-meta span{font-size:7px;letter-spacing:1px}
+ .service-meta i{font-size:13px}.service-copy h3{font-size:14px;margin:12px 0 6px}
+ .service-copy p{font-size:9.5px;line-height:1.6;margin-bottom:10px}
+ .service-copy>a{font-size:8px;padding-top:9px}.service-photo-number{left:8px;top:8px;padding:5px 7px}
+ .services-bottom{align-items:flex-start;flex-direction:column;gap:12px}
+ .about-image{min-height:330px}.about-copy{padding:58px 7%}
+ .about-copy h2{font-size:47px;letter-spacing:-2px}.about-lead{font-size:18px}
+ .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:170px 145px 145px;gap:8px}
+ .gallery-1{grid-row:span 2}.gallery-4{grid-column:span 1}
+ .process-steps{grid-template-columns:1fr;gap:27px}
+ .process-steps article{display:grid;grid-template-columns:40px 30px 1fr;column-gap:13px;align-items:center;padding-top:18px}
+ .process-steps article>span{position:static;grid-row:1;grid-column:1}
+ .process-steps article>i{grid-row:1;grid-column:2;margin:0}
+ .process-steps h3{grid-row:1;grid-column:3;margin:0}
+ .process-steps p{grid-column:3;grid-row:2;margin-top:7px}
+ .faq-item summary{font-size:12px;padding:19px 0}.faq-item>p{font-size:10.5px}
+ .contact-section{padding:78px 6% 25px}.contact-inner h2{font-size:46px;letter-spacing:-2px}
+ .contact-foot{margin-top:75px;font-size:7px;letter-spacing:1px}
+ .footer{padding:38px 6% 18px;grid-template-columns:1fr;gap:17px}
+ .footer>p{justify-self:start;margin:0;font-size:15px}
+ .footer-columns{grid-template-columns:1fr 1fr;gap:25px 18px;padding:23px 0}.footer-columns>div:last-child{grid-column:1/-1}
+ .footer-bottom{grid-column:1;font-size:9px}
+}
+h1 em,h2 em{font-family:var(--display)!important;font-style:normal!important;font-weight:600!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* Final visual refinement: hero, identity and footer */
+.brand-symbol{width:46px;height:46px;border:0;border-radius:0;background:transparent;color:var(--forest)}
+.brand-symbol svg{width:46px;height:46px;fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.brand-symbol svg .logo-ring{stroke:currentColor;opacity:.55;stroke-width:1}
+.brand-name{font-size:18px;letter-spacing:-1px}
+.footer .brand-symbol{color:#d3dfce}
+.hero-refresh{min-height:720px;height:min(790px,calc(100svh - 120px));isolation:isolate;background:#18291f}
+.hero-refresh .hero-image{object-position:center 54%;transform:scale(1.015)}
+.hero-refresh .hero-shade{background:linear-gradient(90deg,rgba(12,25,18,.91) 0%,rgba(12,25,18,.76) 39%,rgba(12,25,18,.27) 72%,rgba(12,25,18,.16) 100%),linear-gradient(0deg,rgba(10,22,16,.6),transparent 42%)}
+.hero-refresh .hero-content{width:min(720px,66%);margin-left:9%;padding:70px 0 112px}
+.hero-kicker{display:flex;align-items:center;gap:13px;color:#e2e9df;font-size:9px;font-weight:700;letter-spacing:2.3px}
+.hero-kicker-line{height:1px;width:34px;background:#c9b38b}
+.hero-refresh h1{font:700 clamp(54px,7vw,94px)/1.02 var(--display);letter-spacing:-5px;margin:29px 0 24px;max-width:760px}
+.hero-refresh h1 span{color:#d6e0d1}
+.hero-refresh .hero-content>p{font-size:15px;line-height:1.85;max-width:510px;color:#e0e6dd}
+.hero-refresh .hero-actions{margin-top:36px;gap:28px}
+.hero-refresh .button-light{padding:18px 23px;background:#f6f5ed;box-shadow:0 12px 35px #07150d38}
+.hero-refresh .hero-link{font-size:11px}
+.hero-proof{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:35px;color:#e4e9e0;font-size:10px}
+.hero-proof span{display:flex;align-items:center;gap:9px}
+.hero-proof i{color:#d5c39f;font-size:10px}
+.hero-side-card{position:absolute;z-index:2;right:8.5%;bottom:105px;width:265px;padding:24px 25px 22px;background:#f7f6efed;color:var(--forest);backdrop-filter:blur(12px);box-shadow:0 20px 60px #07150d35;border:1px solid #ffffff80}
+.hero-card-icon{width:37px;height:37px;border:1px solid #bdc9b7;border-radius:50%;display:grid;place-items:center;color:#72866e;font-size:14px;margin-bottom:19px}
+.hero-card-label{display:block;color:#7e8a78;font-size:8px;letter-spacing:1.65px;font-weight:700;margin-bottom:11px}
+.hero-side-card strong{display:block;font:650 21px/1.35 var(--display);letter-spacing:-.7px}
+.hero-side-card>a{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #dce2d8;margin-top:20px;padding-top:14px;color:#60745e;font-size:10px;font-weight:700}
+.hero-bottomline{position:absolute;left:9%;right:8.5%;bottom:30px;display:flex;align-items:center;gap:15px;color:#d9e1d6;font-size:8px;letter-spacing:1.55px;font-weight:600}
+.hero-bottomline>i{width:3px;height:3px;border-radius:50%;background:#c9b38b}
+.hero-location{margin-left:auto;color:#c4cec1}
+.footer-refresh{display:block;padding:0 9% 20px;background:#101c16;color:#e8ede5}
+.footer-main{display:grid;grid-template-columns:minmax(260px,.95fr) 1.5fr;gap:8%;padding:66px 0 52px}
+.footer-brand-block .footer-brand{min-width:0;gap:13px}
+.footer-brand-block .brand-symbol{width:51px;height:51px}
+.footer-brand-block .brand-symbol svg{width:51px;height:51px}
+.footer-brand-block .brand-name{font-size:20px;color:#f3f4ee}
+.footer-brand-block .brand-name small{color:#aab7a7;font-size:8px}
+.footer-brand-block>p{max-width:300px;margin:24px 0 21px;color:#aeb9ac;font-size:12px;line-height:1.9}
+.footer-quote-link{display:inline-flex;align-items:center;gap:18px;color:#d8e2d3;font-size:10px;font-weight:700;padding-bottom:8px;border-bottom:1px solid #7e907b}
+.footer-quote-link i{font-size:9px;color:#c9b38b}
+.footer-refresh .footer-columns{grid-column:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:25px;padding:9px 0 0;border:0}
+.footer-refresh .footer-columns>div{gap:15px}
+.footer-refresh .footer-label{font-size:8px;letter-spacing:1.8px;color:#d3c09b;margin-bottom:8px}
+.footer-refresh .footer-columns a,.footer-refresh .footer-location{font-size:11px;color:#b2beb0;line-height:1.5}
+.footer-refresh .footer-columns a{transition:color .2s,transform .2s}
+.footer-refresh .footer-columns a:hover{color:#fff;transform:translateX(3px)}
+.footer-refresh .footer-location{display:flex;align-items:center;gap:8px}
+.footer-refresh .footer-location i{color:#c9b38b;font-size:10px}
+.footer-refresh .footer-bottom{border-top:1px solid #ffffff24;padding-top:19px;display:flex;align-items:center;justify-content:space-between;gap:20px;color:#879587;font-size:9px}
+.footer-refresh .footer-bottom-note{font-size:8px;letter-spacing:1.5px;color:#9eab9b}
+.footer-refresh .footer-bottom a{display:flex;align-items:center;gap:11px;color:#d5dfd1;font-size:9px}
+.footer-refresh .footer-bottom a i{color:#c9b38b}
+@media(max-width:1000px){
+ .hero-refresh .hero-content{width:68%;margin-left:7%}.hero-side-card{right:5%;width:235px}
+ .footer-refresh{padding-left:6%;padding-right:6%}.footer-main{gap:5%;grid-template-columns:.85fr 1.4fr}
+ .footer-refresh .footer-columns{gap:17px}
+}
+@media(max-width:800px){
+ .hero-refresh{height:700px;min-height:650px}.hero-refresh .hero-content{width:78%;margin-left:7%;padding:65px 0 145px}
+ .hero-side-card{right:6%;bottom:92px;width:220px;padding:17px 19px}.hero-card-icon{margin-bottom:12px;width:32px;height:32px}.hero-side-card strong{font-size:18px}.hero-side-card>a{margin-top:13px;padding-top:11px}
+ .hero-bottomline{left:7%;right:6%;bottom:25px;font-size:7px;gap:10px}
+ .footer-main{grid-template-columns:1fr;gap:38px;padding:52px 0 40px}.footer-brand-block>p{max-width:430px}
+}
+@media(max-width:520px){
+ .brand-symbol{width:39px;height:39px}.brand-symbol svg{width:39px;height:39px}.brand-name{font-size:15px}
+ .hero-refresh{height:auto;min-height:760px;max-height:none;align-items:flex-start}
+ .hero-refresh .hero-image{object-position:61% center}
+ .hero-refresh .hero-shade{background:linear-gradient(90deg,rgba(10,23,16,.88),rgba(10,23,16,.56)),linear-gradient(0deg,rgba(10,23,16,.78),rgba(10,23,16,.05) 75%)}
+ .hero-refresh .hero-content{width:88%;margin-left:6%;padding:77px 0 260px}
+ .hero-kicker{font-size:8px;letter-spacing:1.6px;gap:9px}.hero-kicker-line{width:23px}
+ .hero-refresh h1{font-size:clamp(48px,12.5vw,64px);letter-spacing:-3.4px;line-height:1.04;margin:24px 0 18px}
+ .hero-refresh .hero-content>p{font-size:12px;line-height:1.8;max-width:340px}
+ .hero-refresh .hero-actions{margin-top:25px;gap:18px;align-items:flex-start;flex-direction:column}
+ .hero-refresh .button-light{padding:16px 18px}.hero-refresh .hero-link{margin-left:2px}
+ .hero-proof{gap:10px 15px;margin-top:23px;font-size:9px;max-width:300px}
+ .hero-side-card{left:6%;right:auto;bottom:73px;width:min(88%,330px);padding:15px 17px;display:grid;grid-template-columns:36px 1fr;column-gap:12px;align-items:center}
+ .hero-card-icon{grid-row:span 2;margin:0;width:34px;height:34px}.hero-card-label{margin:0 0 4px;font-size:7px}.hero-side-card strong{font-size:15px;line-height:1.25}.hero-side-card>a{grid-column:1/-1;margin-top:12px;padding-top:10px}
+ .hero-bottomline{left:6%;right:6%;bottom:22px;gap:7px;font-size:6px;letter-spacing:.9px}.hero-location{display:none}
+ .footer-refresh{padding:0 6% 18px}.footer-main{padding:42px 0 30px;gap:32px}
+ .footer-brand-block .brand-symbol{width:43px;height:43px}.footer-brand-block .brand-symbol svg{width:43px;height:43px}.footer-brand-block .brand-name{font-size:17px}
+ .footer-brand-block>p{font-size:11px;margin:18px 0}.footer-refresh .footer-columns{grid-template-columns:1fr 1fr;gap:28px 16px;padding:0}
+ .footer-refresh .footer-columns>div:last-child{grid-column:1/-1}.footer-refresh .footer-label{font-size:7px}.footer-refresh .footer-columns a,.footer-refresh .footer-location{font-size:10px}
+ .footer-refresh .footer-bottom{display:grid;grid-template-columns:1fr auto;gap:12px;padding-top:16px;font-size:8px}.footer-refresh .footer-bottom-note{display:none}.footer-refresh .footer-bottom a{font-size:8px;white-space:nowrap}
+}
+
+</style>
